@@ -174,17 +174,18 @@ class StaticSiteContractTests(unittest.TestCase):
             r'<article\b[^>]*class=["\'][^"\']*(?:work-card|romantic-keepsake-card)[^"\']*["\'][\s\S]*?</article>',
             self.html,
         )
-        self.assertEqual(len(cards), 106)
+        self.assertEqual(len(cards), 110)
         expected_prices = [
             "₹1,499", "₹1,799", "₹3,499", "₹599", "₹1,499", "₹1,299", "₹999", "₹2,499", "₹499", "₹2,999", "₹399", "₹699",
-            "₹899", "₹599", "₹349", "₹699", "₹399", "₹1,299", "₹2,499", "₹3,000", "₹599", "₹199", "₹149", "₹399",
-            "₹799", "₹749", "₹179", "₹179", "₹899", "₹999", "₹449", "₹499", "₹699", "₹449", "₹199", "₹299",
-            "₹299", "₹999", "₹449", "₹1,199", "₹4,099", "₹349", "₹399", "₹4,599", "₹1,799", "₹1,799", "₹399", "₹1,999",
-            "₹1,999", "₹2,299", "₹3,999", "₹2,199", "₹999", "₹2,199", "₹2,199", "₹2,199", "₹2,199", "₹2,199", "₹2,199", "₹2,199",
-            "₹1,299", "₹3,499", "₹599", "₹599", "₹599", "₹599", "₹599", "₹599", "₹22,500", "₹22,500", "₹15,000", "₹11,000",
-            "₹5,000", "₹7,500", "₹12,000", "₹5,000", "₹5,000", "₹5,000", "₹1,800", "₹2,500", "₹3,500", "₹11,000", "₹249", "₹325",
-            "₹399", "₹399", "₹849", "₹899", "₹299", "₹249", "₹1,499", "₹649", "₹599", "₹349", "₹449", "₹399",
-            "₹249", "₹299", "₹799", "₹349", "₹399", "₹799", "₹449", "₹449", "₹399", "₹649",
+            "₹899", "₹599", "₹349", "₹699", "₹399", "₹1,299", "₹2,499", "₹3,000", "₹599", "₹799", "₹999", "₹1,199",
+            "₹999", "₹199", "₹149", "₹399", "₹799", "₹749", "₹179", "₹179", "₹899", "₹999", "₹449", "₹499",
+            "₹699", "₹449", "₹199", "₹299", "₹299", "₹999", "₹449", "₹1,199", "₹4,099", "₹349", "₹399", "₹4,599",
+            "₹1,799", "₹1,799", "₹399", "₹1,999", "₹1,999", "₹2,299", "₹3,999", "₹2,199", "₹999", "₹2,199", "₹2,199", "₹2,199",
+            "₹2,199", "₹2,199", "₹2,199", "₹2,199", "₹1,299", "₹3,499", "₹599", "₹599", "₹599", "₹599", "₹599", "₹599",
+            "₹22,500", "₹22,500", "₹15,000", "₹11,000", "₹5,000", "₹7,500", "₹12,000", "₹5,000", "₹5,000", "₹5,000", "₹1,800", "₹2,500",
+            "₹3,500", "₹11,000", "₹249", "₹325", "₹399", "₹399", "₹849", "₹899", "₹299", "₹249", "₹1,499", "₹649",
+            "₹599", "₹349", "₹449", "₹399", "₹249", "₹299", "₹799", "₹349", "₹399", "₹799", "₹449", "₹449",
+            "₹399", "₹649",
         ]
         actual_prices = []
         for index, card in enumerate(cards, 1):
@@ -224,7 +225,7 @@ class StaticSiteContractTests(unittest.TestCase):
             r'<article\b[^>]*class=["\'][^"\']*(?:work-card|romantic-keepsake-card)[^"\']*["\'][\s\S]*?</article>',
             self.html,
         )
-        self.assertEqual(len(cards), 106)
+        self.assertEqual(len(cards), 110)
         for index, card in enumerate(cards, 1):
             paragraphs = re.findall(r'<p\b[^>]*>([\s\S]*?)</p>', card)
             self.assertEqual(len(paragraphs), 2, f"card {index} has one description and one specification paragraph")
@@ -1102,6 +1103,10 @@ class StaticSiteContractTests(unittest.TestCase):
                 "assets/studio-rose-hexagon-keepsake.jpeg",
                 "assets/studio-personalized-photo-clock.jpeg",
                 "assets/studio-red-rose-resin-display.jpeg",
+                "assets/phone-cover-name-flowers.webp",
+                "assets/phone-cover-blush-gold.webp",
+                "assets/phone-cover-ocean.webp",
+                "assets/phone-cover-black-marble.webp",
             ],
         )
         self.assertTrue((ROOT / "assets" / "studio-red-rose-resin-display.jpeg").is_file())
@@ -1112,19 +1117,19 @@ class StaticSiteContractTests(unittest.TestCase):
                 self.assertRegex(image, r'\bwidth=["\']\d+["\']')
                 self.assertRegex(image, r'\bheight=["\']\d+["\']')
 
-        self.assertEqual(section_html.count("<h3"), 11)
+        self.assertEqual(section_html.count("<h3"), 15)
         self.assertIn('data-catalogue-disclosure', section_html)
         self.assertNotIn("work-card", section_html)
-        self.assertEqual(section_html.count("data-lightbox-trigger"), 11)
+        self.assertEqual(section_html.count("data-lightbox-trigger"), 15)
         for asset in assets:
             with self.subTest(lightbox_asset=asset):
                 asset_name = asset.removeprefix("assets/")
                 trigger = re.search(rf'<a\b[^>]*class=["\']lightbox-trigger["\'][^>]*data-lightbox-trigger[^>]*href=["\']assets/{re.escape(asset_name)}["\'][^>]*>[\s\S]*?</a>', section_html)
                 self.assertIsNotNone(trigger)
                 self.assertRegex(trigger.group(0), r'aria-label=["\']Open larger view: [^"\']+["\']')
-        self.assertEqual(section_html.count('class="product-pricing"'), 11)
+        self.assertEqual(section_html.count('class="product-pricing"'), 15)
         cards = re.findall(r'<article\b[^>]*class=["\'][^"\']*romantic-keepsake-card[^"\']*["\'][\s\S]*?</article>', section_html)
-        self.assertEqual(len(cards), 11)
+        self.assertEqual(len(cards), 15)
         highlight_matrix = {
             "studio-rose-hexagon-keepsake.jpeg": ("2,999", "2,499", 17),
             "studio-personalized-photo-clock.jpeg": ("3,999", "3,000", 25),
@@ -1178,8 +1183,8 @@ class StaticSiteContractTests(unittest.TestCase):
         self.assertNotIn('Request a custom gift', hero_html)
         self.assertNotIn('data-browse-filters', hero_html)
         self.assertEqual(self.html.count('class="catalogue-grid"'), 6)
-        self.assertEqual(self.html.count('data-lightbox-trigger'), 106)
-        self.assertEqual(self.html.count('class="product-pricing"'), 106)
+        self.assertEqual(self.html.count('data-lightbox-trigger'), 110)
+        self.assertEqual(self.html.count('class="product-pricing"'), 110)
         self.assertEqual(self.html.count('data-testimonial-card'), 0)
 
         css = (ROOT / "styles.css").read_text(encoding="utf-8")
@@ -1216,7 +1221,7 @@ class StaticSiteContractTests(unittest.TestCase):
         self.assertNotIn("Some catalogue images are illustrative or reference ideas.", self.html)
 
         cards = re.findall(r'<article\b[^>]*class=["\'][^"\']*romantic-keepsake-card[^"\']*["\'][\s\S]*?</article>', section_html)
-        self.assertEqual(len(cards), 11)
+        self.assertEqual(len(cards), 15)
         assets = re.findall(r'<img\b[^>]*src=["\'](assets/[^"\']+)["\'][^>]*>', section_html)
         self.assertEqual(
             assets[:8],
@@ -1228,10 +1233,14 @@ class StaticSiteContractTests(unittest.TestCase):
                 "assets/studio-rose-hexagon-keepsake.jpeg",
                 "assets/studio-personalized-photo-clock.jpeg",
                 "assets/studio-red-rose-resin-display.jpeg",
+                "assets/phone-cover-name-flowers.webp",
+                "assets/phone-cover-blush-gold.webp",
+                "assets/phone-cover-ocean.webp",
+                "assets/phone-cover-black-marble.webp",
             ],
         )
-        self.assertEqual(section_html.count("data-lightbox-trigger"), 11)
-        self.assertEqual(section_html.count('class="product-pricing"'), 11)
+        self.assertEqual(section_html.count("data-lightbox-trigger"), 15)
+        self.assertEqual(section_html.count('class="product-pricing"'), 15)
         for card_index in (0, 7, 8, 10):
             with self.subTest(card_index=card_index):
                 selected_card = cards[card_index]
@@ -1802,7 +1811,7 @@ class StaticSiteContractTests(unittest.TestCase):
 
     def test_art_lightbox_contract_preserves_product_catalogue(self):
         triggers = re.findall(r'<a\b[^>]*data-lightbox-trigger[^>]*>', self.html)
-        self.assertEqual(len(triggers), 106)
+        self.assertEqual(len(triggers), 110)
         for trigger in triggers:
             with self.subTest(trigger=trigger):
                 self.assertRegex(trigger, r'href=["\']assets/[^"\']+["\']')
@@ -1820,7 +1829,7 @@ class StaticSiteContractTests(unittest.TestCase):
         self.assertIsNotNone(dialog_image)
         self.assertNotRegex(dialog_image.group(0), r'\bsrc=')
 
-        for section_id, cards, pricing_blocks in (("romantic-keepsakes", 11, 11), ("corporate-resin-gifts", 19, 19), ("studio-art", 28, 28), ("premium-collection", 14, 14), ("diwali", 24, 24)):
+        for section_id, cards, pricing_blocks in (("romantic-keepsakes", 15, 15), ("corporate-resin-gifts", 19, 19), ("studio-art", 28, 28), ("premium-collection", 14, 14), ("diwali", 24, 24)):
             section = re.search(rf'<section\b[^>]*id=["\']{section_id}["\'][\s\S]*?</section>', self.html)
             self.assertIsNotNone(section)
             with self.subTest(section=section_id):
@@ -2723,7 +2732,7 @@ class ProductSharePageTests(unittest.TestCase):
             self.home,
             r'<button class="[^"]*lightbox-request[^"]*" id="lightbox-request"[^>]*>Add to cart</button>\s*<p class="lightbox-delivery-note" id="lightbox-delivery-note">'
             + re.escape(self.DELIVERY_LINE) + r"</p>")
-        self.assertEqual(self.home.count(self.DELIVERY_LINE), 1, "once in the popup, never on the 106 cards")
+        self.assertEqual(self.home.count(self.DELIVERY_LINE), 1, "once in the popup, never on the 110 cards")
         styles = (ROOT / "styles.css").read_text(encoding="utf-8")
         self.assertRegex(styles, r"\.lightbox-request\[hidden\]\s*\+\s*\.lightbox-delivery-note\s*\{\s*display:\s*none")
 
@@ -2744,7 +2753,7 @@ class ProductSharePageTests(unittest.TestCase):
         for name, slug in keep.items():
             self.assertEqual(by_name.get(name), slug, name)
             self.assertIn("<h1>" + html.escape(name, quote=False) + "</h1>", self.page(slug)[0], name)
-        self.assertEqual(len(self.slugs), 106)
+        self.assertEqual(len(self.slugs), 110)
         # 52 products (all real photos, no AI trial); each size of a sized product is its own row (the default size keeps the product's id).
         self.assertEqual(len({line.split("\t")[10] or line.split("\t")[0] for line in (ROOT / "merchant-feed.tsv").read_text(encoding="utf-8").splitlines()[1:]}), 52)
         self.assertEqual(len(feed_ids), 95)
@@ -3724,7 +3733,7 @@ class GoogleConsentTests(unittest.TestCase):
 
     def test_the_page_lists_are_not_empty(self):
         self.assertGreaterEqual(len(self.counted_pages), 13)
-        self.assertEqual(len(self.product_pages), 106)
+        self.assertEqual(len(self.product_pages), 110)
 
     def test_every_analytics_page_loads_google_js_the_same_way_and_has_a_cookie_settings_button(self):
         for path in self.counted_pages:
@@ -3912,7 +3921,7 @@ class ProductSizeTests(unittest.TestCase):
         self.assertEqual(self.tool.rupees(1499), "₹1,499")
         self.assertEqual(self.tool.rupees(123456), "₹1,23,456")
 
-    def test_45_cards_carry_data_sizes_that_match_the_tsv_and_61_do_not(self):
+    def test_45_cards_carry_data_sizes_that_match_the_tsv_and_65_do_not(self):
         import urllib.parse
         with_sizes = 0
         for slug, card in zip(self.slugs, self.cards):
@@ -3934,7 +3943,7 @@ class ProductSizeTests(unittest.TestCase):
             sizes_row = re.findall(r"<div><dt>Size</dt><dd>([^<]*)</dd></div>", article)
             self.assertIn(sizes_row, ([], [default_label]), slug + ": the card's size text is the default size")
         self.assertEqual(with_sizes, 45)
-        self.assertEqual(len(self.slugs) - with_sizes, 61)
+        self.assertEqual(len(self.slugs) - with_sizes, 65)
 
     def test_changing_a_price_in_the_tsv_changes_card_page_json_ld_and_feed(self):
         slug = "om-asiausa-mantra-plaque"

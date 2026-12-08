@@ -340,6 +340,22 @@
    "8-in": 899
   }
  },
+ "catalogue:phone-cover-black-marble.webp": {
+  "name": "Black Gold Marble Name Phone Cover",
+  "price": 999
+ },
+ "catalogue:phone-cover-blush-gold.webp": {
+  "name": "Blush Pink & Gold Rose Phone Cover",
+  "price": 999
+ },
+ "catalogue:phone-cover-name-flowers.webp": {
+  "name": "Name Pressed Flower Phone Cover",
+  "price": 799
+ },
+ "catalogue:phone-cover-ocean.webp": {
+  "name": "Ocean Wave Seashell Phone Cover",
+  "price": 1199
+ },
  "catalogue:premium-black-gold-glassware-set.jpeg": {
   "name": "Black Gold Resin Glassware Set",
   "price": 11000

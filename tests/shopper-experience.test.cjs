@@ -793,7 +793,7 @@ test("small-screen layout keeps long labels inside the viewport without masking 
 
 test("each priced gift shows one honest price, with no crossed-out regular price or percent-off tag", () => {
   const cards = html.match(/<dl class="product-pricing"[\s\S]*?<\/dl>/g) || [];
-  assert.equal(cards.length, 106);
+  assert.equal(cards.length, 110);
   let priced = 0;
   cards.forEach((card) => {
     assert.match(card, /^<dl class="product-pricing"[^>]*><div><dt>(?:Price|From)<\/dt><dd>[^<]*<\/dd>/, "today's price stays the first row, so filters and the cart read it");
@@ -801,7 +801,7 @@ test("each priced gift shows one honest price, with no crossed-out regular price
     assert.equal((card.match(/<div>[\s\S]*?<\/div>/)[0].match(/<dd>/g) || []).length, 1, "the price row holds one plain price");
     if (/₹/.test(card.match(/<dt>(?:Price|From)<\/dt><dd>([^<]*)<\/dd>/)[1])) priced += 1;
   });
-  assert.equal(priced, 106);
+  assert.equal(priced, 110);
   assert.match(html, /<dt>Price<\/dt><dd>₹249<\/dd>/);
   assert.doesNotMatch(html, /<dt>Estimated from<\/dt>/);
   assert.doesNotMatch(section("diwali"), /Diwali prices ₹249–₹1,799/);
@@ -2408,7 +2408,7 @@ test("before-you-order buying-help section is removed from the homepage", () => 
   assert.doesNotMatch(html, /Before you order|Know what your gift will include\.|Ask Saloni about a gift/);
 });
 
-test("all 106 catalogue cards keep price first and show only known size rows", () => {
+test("all 110 catalogue cards keep price first and show only known size rows", () => {
   const expectedRows = [
     ["Size", "8 in"],
     ["Size", "8 × 12 in"],
@@ -2430,6 +2430,10 @@ test("all 106 catalogue cards keep price first and show only known size rows", (
     null,
     ["Size", "10 in"],
     ["Size", "16 in"],
+    null,
+    null,
+    null,
+    null,
     null,
     ["Size", "1.5–2 in"],
     ["Size", "5–6 in"],
@@ -2518,8 +2522,8 @@ test("all 106 catalogue cards keep price first and show only known size rows", (
     ["Size", "3–4 in"],
   ];
   const cards = html.match(/<article\b[^>]*class="[^"]*(?:work-card|romantic-keepsake-card)[^"]*"[\s\S]*?<\/article>/g) || [];
-  assert.equal(cards.length, 106);
-  assert.equal(expectedRows.length, 106);
+  assert.equal(cards.length, 110);
+  assert.equal(expectedRows.length, 110);
   cards.forEach((card, index) => {
     const pricing = card.match(/<dl class="product-pricing"[\s\S]*?<\/dl>/)?.[0] || "";
     const rows = [...pricing.matchAll(/<div><dt>([^<]+)<\/dt><dd>([^<]+)<\/dd>(?:<dd class="product-size-count">[2-3] sizes<\/dd>)?<\/div>/g)].map((match) => match.slice(1));
