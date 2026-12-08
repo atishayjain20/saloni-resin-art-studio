@@ -922,7 +922,7 @@ class StaticSiteContractTests(unittest.TestCase):
         tags = PageTags()
         tags.feed(page)
         url = "https://saloniresinart.com/shipping-and-returns/"
-        description = "Shipping across India from Ajmer: free on orders of ₹1,999+, otherwise ₹100 within Rajasthan, ₹150 to other states. No returns on customised pieces; transit damage support with photos and video."
+        description = "Shipping across India from Ajmer: free on orders of ₹1,999+, otherwise ₹100 within Rajasthan, ₹150 to other states. No change-of-mind returns; free replacement for damaged or defective pieces reported within 48 hours."
         title = "Shipping and Returns | Saloni Resin Art Studio"
         self.assertEqual(tags.title, title)
         self.assertEqual(tags.meta["og:title"], title)
@@ -937,7 +937,7 @@ class StaticSiteContractTests(unittest.TestCase):
             "Typical handmade production takes 4–5 days after design and advance confirmation.",
             "For an urgent date, tell Saloni the required date; she will check feasibility and try to meet it, but delivery is not promised until she confirms.",
             "Advance amount and payment terms are confirmed with the final design and quote before production starts.",
-            "For transit damage or replacement support, contact Saloni promptly with photos, packaging, and an unboxing video. Saloni reviews the case and confirms the replacement resolution.",
+            "If your piece arrives damaged, broken or with a making defect, message Saloni on WhatsApp within 48 hours of delivery with photos, packaging, and an unboxing video. Saloni sends a free replacement, delivery included, and you don't need to send the damaged piece back.",
             "Saloni will contact you to confirm the design, price, and delivery",
             "Saloni normally replies within 5–6 working hours.",
         ):
@@ -2715,8 +2715,8 @@ class ProductSharePageTests(unittest.TestCase):
                 self.assertIn("https://saloniresinart.com/p/%s/" % slug, unquote(ask.group(1)))
                 care = re.search(r'<p class="care-note">(.*?)</p>', text, re.S)
                 self.assertIsNotNone(care)
-                self.assertIn("Damaged in transit? Send Saloni photos and an unboxing video for replacement support.", care.group(1))
-                self.assertIn("Made to order, so no returns.", care.group(1))
+                self.assertIn("Arrived damaged? Send Saloni photos and an unboxing video within 48 hours for a free replacement.", care.group(1))
+                self.assertIn("Made to order, so no change-of-mind returns.", care.group(1))
                 self.assertIn('<a href="/shipping-and-returns/">Shipping &amp; returns</a>', care.group(1))
                 self.assertLess(text.index('<p class="delivery-note">'), text.index('class="button button-whatsapp ask"'))
                 self.assertLess(text.index('class="button button-whatsapp ask"'), text.index('<p class="care-note">'))
@@ -4160,7 +4160,7 @@ class OnlinePaymentSiteTests(unittest.TestCase):
         for part in ("Razorpay", "A paid order is confirmed at once", "\u20b90 for pickup", "\u20b9100", "\u20b9150", "30 to 34", "once per order"):
             self.assertIn(part, paying)
         self.assertLess(page.index("<strong>Pickup</strong>"), page.index("<strong>Pay online</strong>"))
-        self.assertLess(page.index('id="refunds"'), page.index("<strong>Transit damage</strong>"))
+        self.assertLess(page.index('id="refunds"'), page.index("<strong>Damaged or defective piece</strong>"))
         self.assertNotIn("Before you pay the advance", page)
 
     def test_the_go_live_checklist_holds_the_exact_payment_and_refund_copy_for_the_shipping_page(self):
